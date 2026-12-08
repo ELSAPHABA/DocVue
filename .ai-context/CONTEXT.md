@@ -8,6 +8,15 @@
 - Evidence companion: [PHASE-00-04.md](PHASE-00-04.md), including exact previous commits, implementation and test history, observed incidents, operating commands, and worker reports.
 - This is operational context for an agent starting a new conversation. It is not a new product specification or permission to proceed. Only public-safe project technical details are retained; no private chat transcript, credentials, tokens, personal home paths, or private user information. Environment-variable *names* are retained, never values. Existing docs and code remain authoritative for their detailed contracts.
 
+# 2026-12-09 인수인계 재점검 (최신 상태; 아래 11-26 기록의 상태/환경 설명보다 우선)
+
+- 사용자 요청: 기존 컨텍스트/Phase 계획/명세를 먼저 읽고 실제 저장소 및 Phase 상태를 확인하며 이후 작업별 진행·의사결정·오류·구현·실제 검증을 기록하여 저장한다. 이번 요청은 인수인계 점검이며 Phase 05 구현을 명시적으로 승인하지 않았다.
+- 상세 점검: [HANDOVER-2026-12-09.md](HANDOVER-2026-12-09.md). 향후 로그: [PHASE_LOG_TEMPLATE.md](PHASE_LOG_TEMPLATE.md) (이번에 신규 작성, 기존 개발 운영 규칙을 정형화한 기록 양식). `docs/development/PHASE_PLAN.md`는 존재하지 않는다. 기존 [Development_Plan.md](../docs/Development_Plan.md)가 정본이다.
+- Phase 00–04의 기존 완료 이력 유지(5/16); Phase 05–15 미착수. 마지막 제품 구현 SHA 35fb3837b15db9cb3548df1bd00a1e4ca52c0e65, CI run 45769497311 4/4 성공. 점검 당시 원격 main 및 로컬 HEAD는 b9a975808c7ae2ce9cab09dc78aa269a9ee3d198(문서만 추가). 이 HEAD의 CI run 45788738290은 3/4 성공, smoke 실패. realtime-api Docker build 중 Maven Central HTTP 429로 Gradle plugin classpath 의존성 해석 실패; 이후 smoke/auth/worker/E2E 미실행. 기존 구현의 통과 이력과 최신 HEAD의 미검증 상태를 구별한다. 재실행하지 않았고 해결 확인 전이다.
+- 로컬 작업 트리는 clean이 아님: gradle/wrapper/gradle-wrapper.properties만 미커밋 수정. distributionUrl 8.14.4 -> 9.7.1, 이전 SHA256 그대로, 생성 주석 추가. 변경 주체/목적 미확인. 임의 복구·스테이징·업그레이드 금지. 빌드 전 사용자 변경 의도를 확인하고 고정 버전/체크섬 계약과 정합성을 해결할 것.
+- 로컬 dockvue 컨테이너 8개 모두 Exited, 24200/15173 listener 없음. 이전 running/healthy 기록은 과거 증거로만 유효. 현재 런타임 health/DB/HTTP 검증 미실행. 정지 원인 미확인. 기존 volume 및 사용자 파일 보존. 이번 점검에서 서비스 재기동/설치/빌드/테스트 실행 없음.
+- 이번 변경은 원격 문서만; 로컬 미커밋 변경과 기존 소스/명세는 그대로 보존. 다음 작업 전 원격/로컬 HEAD 차이 및 사용자 수정 확인, 필요 시 안전한 동기화. 최신 문서 커밋 CI는 별개로 확인. Phase 05 시작은 별도 승인 후, baseline 문제를 먼저 해결하고 회귀 검증. 기존 승인/금지 사항 전부 유지.
+
 # TASK
 
 Build a real, portfolio-quality, reproducible learning platform that joins VOD and executable Docker lab starting states. A learner can start from any video's Phase without first completing previous phases, restore the corresponding pinned software environment on their own computer, edit actual source, use their chosen AI tool with versioned instructions, and verify results. A creator can manage videos/Phases and prepare validated, immutable releases. S3 is durable storage for original/HLS media, bundles and (later via Distribution) OCI layers. One video maps to one logical learner repository, not one repository per Phase. The goal is a technically substantive service, not a generic tutorial CRUD demo or a catalogue of technology names.
